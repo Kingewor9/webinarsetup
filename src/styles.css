@@ -57,6 +57,39 @@ h1, h2 {
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-error { display: grid; place-items: center; height: 100%; padding: 20px; text-align: center; color: var(--muted); }
 
+/* Downward CTA arrows */
+.down-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: -16px auto -18px;
+}
+.down-arrows svg {
+  width: 28px;
+  height: 15px;
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.45));
+  animation: arrow-flow 1.4s ease-in-out infinite;
+}
+.down-arrows svg + svg { margin-top: -4px; }
+.down-arrows svg:nth-child(2) { animation-delay: 0.2s; }
+.down-arrows svg:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes arrow-flow {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateY(-3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+}
+
 /* Buy button */
 .cta-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
@@ -158,9 +191,11 @@ h1, h2 {
 
 @media (min-width: 700px) {
   .page { padding-top: 56px; gap: 40px; }
+  .down-arrows { margin: -22px auto -22px; }
   .offer { padding: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta, .cta::after { animation: none; }
+  .cta, .cta::after, .down-arrows svg { animation: none; }
+  .down-arrows svg { opacity: 0.85; }
 }

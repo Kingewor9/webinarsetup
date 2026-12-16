@@ -25,6 +25,18 @@ function toEmbedUrl(url: string): string | null {
   return null;
 }
 
+function DownArrows() {
+  return (
+    <div className="down-arrows" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <svg key={i} viewBox="0 0 24 14">
+          <path d="M4 3l8 8 8-8" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 function BuyButton({ label }: { label: string }) {
   return (
     <div className="cta-wrap">
@@ -63,6 +75,8 @@ export default function App() {
           <div className="video-error">Video link not recognised. Use a YouTube or Vimeo URL in config.ts.</div>
         )}
       </section>
+
+      <DownArrows />
 
       <BuyButton label={config.ctaTop} />
 
