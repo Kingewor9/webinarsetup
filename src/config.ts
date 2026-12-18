@@ -4,7 +4,7 @@ export const config = {
   headline: "Free 15-Minute Video Reveals How To Sell Out Your Digital Products On Telegram Using AI",
 
   // Paste a normal YouTube or Vimeo link (watch link, youtu.be link, or vimeo.com/123456789)
-  videoUrl: "https://youtu.be/JD3byZwYAdc?si=VO60CmguLDh6v9hQ",
+  videoUrl: "https://youtu.be/WmrZV6Henls?si=v1CaUDEcwdOv0_Iq",
 
   // Where the buy buttons send people (your checkout page)
   checkoutUrl: "https://paystack.shop/pay/-g663e3hjk",
