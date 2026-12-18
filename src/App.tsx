@@ -8,10 +8,15 @@ function toEmbedUrl(url: string): string | null {
     const host = u.hostname.replace("www.", "");
 
     if (host === "youtu.be") {
-      return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}?rel=0`;
+      const id = u.pathname.split("/").filter(Boolean)[0];
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
     }
-    if (host === "youtube.com" || host === "m.youtube.com") {
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
       if (u.pathname.startsWith("/embed/")) return `https://www.youtube-nocookie.com${u.pathname}?rel=0`;
+      if (u.pathname.startsWith("/shorts/") || u.pathname.startsWith("/live/")) {
+        const id = u.pathname.split("/").filter(Boolean)[1];
+        if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      }
       const id = u.searchParams.get("v");
       if (id) return `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
     }
