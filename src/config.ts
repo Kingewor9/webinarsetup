@@ -56,14 +56,14 @@ export const config = {
   // For video testimonials, paste a YouTube/Vimeo link OR a local video path (e.g. "/testimonials/video-1.mp4").
   testimonialsTitle: "See What People Are Saying About Me",
   testimonialPhotos: [
-    { src: "/testimonials/testimonial1" },
-    { src: "/testimonials/testimonial2" },
-    { src: "/testimonials/testimonial3" },
-    { src: "/testimonials/testimonial4" },
-    { src: "/testimonials/testimonial5" },
+    { src: "/testimonials/testimonial1.jpg" },
+    { src: "/testimonials/testimonial2.jpg" },
+    { src: "/testimonials/testimonial3.jpg" },
+    { src: "/testimonials/testimonial4.jpg" },
+    { src: "/testimonials/testimonial5.jpg" },
   ] as { src: string; alt?: string }[],
   testimonialVideos: [
     { src: "https://youtu.be/CH4PIhyr9Zw?si=-S5qPNnfbiEYUWhI", title: "Victory Markson Testimonial" },
-    { src: "https://youtube.com/shorts/OIV1QutbgYc?si=kQkgap6MSQAYp_DC", title: "Osheku Tech Testimonial" },
+    { src: "https://youtube.com/shorts/OIV1QutbgYc?si=2jcNWZT3_25-C2x8", title: "Osheku Tech Testimonial" },
   ] as { src: string; title: string }[],
 };
