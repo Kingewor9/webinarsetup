@@ -64,6 +64,6 @@ export const config = {
   ] as { src: string; alt?: string }[],
   testimonialVideos: [
     { src: "https://youtu.be/CH4PIhyr9Zw?si=-S5qPNnfbiEYUWhI", title: "Victory Markson Testimonial" },
-    { src: "https://youtube.com/shorts/OIV1QutbgYc?si=2jcNWZT3_25-C2x8", title: "Osheku Tech Testimonial" },
+    { src: "https://youtube.com/shorts/OIV1QutbgYc?si=xlfKxu_hOqPTElop", title: "Osheku Tech Testimonial" },
   ] as { src: string; title: string }[],
 };
