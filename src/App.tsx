@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { config } from "./config";
 
 /** Turns a YouTube/Vimeo link into an embeddable URL. Returns null if not recognised. */
@@ -52,9 +53,59 @@ function BuyButton({ label }: { label: string }) {
   );
 }
 
+function AboutPhoto({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div className="about-photo-placeholder">
+        Add your photo in <code>/public</code> and set <code>aboutPhoto.src</code> in <code>config.ts</code>
+      </div>
+    );
+  }
+
+  return <img className="about-photo" src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />;
+}
+
+function TestimonialVideo({ src, title }: { src: string; title: string }) {
+  const trimmed = src.trim();
+  if (!trimmed) {
+    return (
+      <div className="testimonial-video-placeholder">
+        {title} — paste a YouTube/Vimeo link or local video path in <code>config.ts</code>
+      </div>
+    );
+  }
+
+  const embed = toEmbedUrl(trimmed);
+  return (
+    <div className="testimonial-video-frame">
+      {embed ? (
+        <iframe
+          src={embed}
+          title={title}
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+          loading="lazy"
+        />
+      ) : (
+        <video src={trimmed} controls playsInline preload="metadata" aria-label={title} />
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const embed = toEmbedUrl(config.videoUrl);
   const hasProof = config.proofImages.length > 0;
+  const hasTestimonialPhotos = config.testimonialPhotos.length > 0;
+  const testimonialVideos =
+    config.testimonialVideos.length > 0
+      ? config.testimonialVideos
+      : [
+          { src: "", title: "Video testimonial 1" },
+          { src: "", title: "Video testimonial 2" },
+        ];
 
   return (
     <main className="page">
@@ -110,6 +161,49 @@ export default function App() {
       </section>
 
       <BuyButton label={config.ctaBottom} />
+
+      <section className="about">
+        <h2>{config.aboutTitle}</h2>
+        <div className="about-card">
+          <div className="about-media">
+            <AboutPhoto src={config.aboutPhoto.src} alt={config.aboutPhoto.alt} />
+          </div>
+          <div className="about-copy">
+            <p className="about-badge">{config.aboutRole}</p>
+            <h3>{config.aboutName}</h3>
+            {config.aboutParagraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="testimonials">
+        <h2>{config.testimonialsTitle}</h2>
+        <div className="testimonials-photos">
+          {hasTestimonialPhotos
+            ? config.testimonialPhotos.map((img, i) => (
+                <img
+                  key={i}
+                  src={img.src}
+                  alt={img.alt ?? `Testimonial ${i + 1}`}
+                  loading="lazy"
+                />
+              ))
+            : [1, 2, 3, 4, 5].map((n) => (
+                <div className="proof-placeholder" key={n}>
+                  Testimonial photo {n}
+                </div>
+              ))}
+        </div>
+        <div className="testimonials-videos">
+          {testimonialVideos.map((video, i) => (
+            <TestimonialVideo key={i} src={video.src} title={video.title} />
+          ))}
+        </div>
+      </section>
+
+      <BuyButton label={config.ctaFinal} />
 
       <footer className="foot">© {new Date().getFullYear()} All rights reserved.</footer>
     </main>

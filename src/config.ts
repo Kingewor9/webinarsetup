@@ -7,12 +7,13 @@ export const config = {
   videoUrl: "https://youtu.be/JD3byZwYAdc?si=VO60CmguLDh6v9hQ",
 
   // Where the buy buttons send people (your checkout page)
-  checkoutUrl: "https://selar.com/77cv77d9t1",
+  checkoutUrl: "https://paystack.shop/pay/-g663e3hjk",
   openCheckoutInNewTab: false,
 
-  // Text on both buttons (you can give each its own text)
+  // Text on the checkout buttons (you can give each its own text)
   ctaTop: "Yes, I want this done for me",
   ctaBottom: "Get my Telegram setup now",
+  ctaFinal: "Yes, I'm ready — set up my Telegram now",
   ctaNote: "Secure checkout on the next page",
 
   // Results & testimonials: drop images into /public/proofs and list them here.
@@ -35,4 +36,34 @@ export const config = {
     "One month of content, created and scheduled",
     "A nurturing process that runs on its own, so you only focus on lead generation",
   ],
+
+  // "Who Am I" section: drop your photo into /public (e.g. /public/king-ewor.jpg) and set src: "/king-ewor.jpg".
+  // Leave src empty ("") to show a placeholder box.
+  aboutTitle: "Who Am I",
+  aboutName: "Ewor Chinonye Success (King Ewor)",
+  aboutRole: "Telegram Marketing Expert • 3+ Years Experience",
+  aboutPhoto: {
+    src: "/king-ewor.jpg",
+    alt: "Ewor Chinonye Success, popularly known as King Ewor",
+  },
+  aboutParagraphs: [
+    "My name is Ewor Chinonye Success, popularly known as King Ewor, and I'm a Telegram Marketing Expert with over 3 years of experience helping course creators and coaches sell out their offers and services online using Telegram.",
+    "Some of the creators and specialists I've worked with include Benson Taofeek (TikTok Ads Specialist), Kenny Nwokoye, Victory Markson, Fortune Nnamdi, Osheku Tech, and more.",
+  ],
+
+  // Testimonials section: drop 5 photos into /public/testimonials and list them in testimonialPhotos.
+  // Leave testimonialPhotos empty to show 5 placeholder boxes.
+  // For video testimonials, paste a YouTube/Vimeo link OR a local video path (e.g. "/testimonials/video-1.mp4").
+  testimonialsTitle: "See What People Are Saying About Me",
+  testimonialPhotos: [
+    { src: "/testimonials/testimonial1" },
+    { src: "/testimonials/testimonial2" },
+    { src: "/testimonials/testimonial3" },
+    { src: "/testimonials/testimonial4" },
+    { src: "/testimonials/testimonial5" },
+  ] as { src: string; alt?: string }[],
+  testimonialVideos: [
+    { src: "https://youtu.be/CH4PIhyr9Zw?si=-S5qPNnfbiEYUWhI", title: "Victory Markson Testimonial" },
+    { src: "https://youtube.com/shorts/OIV1QutbgYc?si=kQkgap6MSQAYp_DC", title: "Osheku Tech Testimonial" },
+  ] as { src: string; title: string }[],
 };
